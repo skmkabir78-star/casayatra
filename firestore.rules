@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function admin() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true; }
+  match /admins/{uid} { allow get: if request.auth != null && request.auth.uid == uid; allow list, write: if false; }
+  match /siteSettings/{id} { allow read: if id == 'public' || admin(); allow write: if admin(); }
+  match /content/{id} { allow read: if resource.data.published == true || admin(); allow write: if admin(); }
+  match /drafts/{id} { allow read, write: if admin(); }
+  match /revisions/{id} { allow read, write: if admin(); }
+  match /media/{id} { allow get: if resource.data.published == true || admin(); allow list: if admin(); allow create, update: if admin() && request.resource.data.data is string && request.resource.data.data.size() < 700000 && request.resource.data.data.matches('data:image/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+'); allow delete: if admin(); }
+  match /enquiries/{id} { allow read, update, delete: if admin(); allow create: if false; }
+  match /activityLogs/{id} { allow read, create: if admin(); allow update, delete: if false; }
+  match /{doc=**} { allow read, write: if false; }
+ }
+}
