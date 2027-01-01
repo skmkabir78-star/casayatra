@@ -10,3 +10,14 @@ test('private drafts do not resolve',()=>{assert.equal(resolve('/privacy-policy'
 test('whatsapp requires configured number and encodes message',()=>{assert.equal(waLink(defaultSettings,'Hello'),'');assert.equal(waLink({...defaultSettings,whatsapp:'+91 9876543210'},'Test & travel'),'https://wa.me/919876543210?text=Test%20%26%20travel');});
 test('reject active content links',()=>{assert.equal(safeLink('javascript:alert(1)'),'#');assert.equal(safeLink('//example.com'),'#');assert.equal(safeLink('/tours'),' /tours'.trim());});
 test('rules never allow unrestricted client writes',()=>{const rules=readFileSync(new URL('../firestore.rules',import.meta.url),'utf8');assert.match(rules,/allow list, write: if false/);assert.match(rules,/allow create: if false/);assert.match(rules,/resource.data.published == true/);});
+test('CasaYatra uses an isolated Firestore namespace',()=>{
+ const config=readFileSync(new URL('../lib/firebase-config.ts',import.meta.url),'utf8');
+ const rules=readFileSync(new URL('../firestore.rules',import.meta.url),'utf8');
+ assert.match(config,/siteRoot='casayatra\/site'/);
+ assert.match(rules,/match \/casayatra\/site/);
+ assert.match(rules,/documents\/casayatra\/site\/admins/);
+ for(const file of ['../components/Site.tsx','../components/Admin.tsx']){
+  const src=readFileSync(new URL(file,import.meta.url),'utf8');
+  assert.doesNotMatch(src,/\b(?:doc|collection)\(db!?,(?!siteRoot,)/);
+ }
+});

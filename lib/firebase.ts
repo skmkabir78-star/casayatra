@@ -1,8 +1,8 @@
 import {initializeApp,getApps,getApp} from 'firebase/app';
 import {getAuth} from 'firebase/auth';
 import {getFirestore} from 'firebase/firestore';
-const config={apiKey:process.env.NEXT_PUBLIC_FIREBASE_API_KEY,authDomain:process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,projectId:process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,appId:process.env.NEXT_PUBLIC_FIREBASE_APP_ID};
-export const configured=Boolean(config.apiKey&&config.authDomain&&config.projectId&&config.appId);
-export const app=configured?(getApps().length?getApp():initializeApp(config)):null;
+import {firebaseConfig} from './firebase-config';
+export const configured=Boolean(firebaseConfig.apiKey&&firebaseConfig.authDomain&&firebaseConfig.projectId&&firebaseConfig.appId);
+export const app=configured?(getApps().length?getApp():initializeApp(firebaseConfig)):null;
 export const db=app?getFirestore(app):null;
 export const auth=app?getAuth(app):null;

@@ -1,5 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {adminDb} from '../../../lib/server';
+import {siteRoot} from '../../../lib/firebase-config';
 import {createHmac} from 'node:crypto';
 import {FieldValue} from 'firebase-admin/firestore';
 const response=(error:string,status:number)=>NextResponse.json({error},{status});
@@ -14,8 +15,8 @@ export async function POST(req:NextRequest){
  const token=d['cf-turnstile-response'];if(typeof token!=='string'||token.length>2048)return response('Please complete the verification.',400);
  const ip=req.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()||req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'unknown';
  const verify=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret,response:token,remoteip:ip})});const verdict=await verify.json();if(!verdict.success)return response('Verification failed. Please try again.',400);
- const rateId=createHmac('sha256',rateSecret).update(ip).digest('hex');const ref=db.doc('enquiryRate/'+rateId);const now=Date.now();
- const allowed=await db.runTransaction(async t=>{const old=(await t.get(ref)).data();const count=old&&now-old.start<3600000?old.count:0;if(count>=5)return false;t.set(ref,{start:count?old!.start:now,count:count+1,expiresAt:new Date(now+3600000)});t.set(db.collection('enquiries').doc(),{...clean,consent:true,status:'New',createdAt:FieldValue.serverTimestamp()});return true});
+ const rateId=createHmac('sha256',rateSecret).update(ip).digest('hex');const ref=db.doc(siteRoot+'/enquiryRate/'+rateId);const now=Date.now();
+ const allowed=await db.runTransaction(async t=>{const old=(await t.get(ref)).data();const count=old&&now-old.start<3600000?old.count:0;if(count>=5)return false;t.set(ref,{start:count?old!.start:now,count:count+1,expiresAt:new Date(now+3600000)});t.set(db.collection(siteRoot+'/enquiries').doc(),{...clean,consent:true,status:'New',createdAt:FieldValue.serverTimestamp()});return true});
  return allowed?NextResponse.json({ok:true}):response('Too many enquiries. Try again later.',429);
  }catch(e){console.error('Enquiry submission error',e instanceof Error?e.message:'');return response('Unable to send enquiry. Please try again later.',500)}
 }
