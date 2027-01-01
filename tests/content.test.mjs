@@ -29,3 +29,16 @@ test('editorial imagery upgrades only existing default artwork',()=>{
  assert.equal(displaySettings({...defaultSettings,hero:'/branding/hero.webp'}).hero,'/photos/hero.webp');
  assert.equal(displaySettings({...defaultSettings,hero:'media:custom'}).hero,'media:custom');
 });
+test('compressed media fits the Firestore image rule and preserves approved formats',async()=>{
+ const src=readFileSync(new URL('../lib/image-upload.ts',import.meta.url),'utf8');
+ const mod=await import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64'));
+ assert.ok(mod.imageDataLimit<700000);
+ assert.equal(mod.validateImageData('data:image/webp;base64,AA=='),true);
+ assert.equal(mod.validateImageData('data:image/png;base64,AA=='),true);
+ assert.equal(mod.validateImageData('data:image/jpeg;base64,AA=='),true);
+ assert.equal(mod.validateImageData('data:image/svg+xml;base64,AA=='),false);
+ assert.equal(mod.validateImageData('data:image/webp;base64,'+'A'.repeat(mod.imageDataLimit)),false);
+ const admin=readFileSync(new URL('../components/Admin.tsx',import.meta.url),'utf8');
+ assert.match(admin,/aria-label=\{'Upload '\+label\}/);
+ assert.match(admin,/latest.current\('media:'\+image.id\)/);
+});

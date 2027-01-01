@@ -42,7 +42,7 @@ WhatsApp is hidden until a valid international number is published under Brandin
 
 ## Vercel deployment
 
-Import this repository in Vercel as a Next.js project. Add the environment variables listed above, including server-only credentials and CAPTCHA variables. Vercel runs `npm ci` and `npm run build`. Redeploy after changing environment variables. Normal CMS edits do not need redeployment.
+Import this repository in Vercel as a Next.js project. Add the environment variables listed above, including server-only credentials and CAPTCHA variables. Vercel runs `npm ci` and `npm run build`. Redeploy after changing environment variables. Normal CMS edits do not need redeployment. Image fields in the CMS have a direct Upload image button: choose a JPG, PNG or WebP file under 20 MB, wait for the private upload to be selected, then publish settings or content. Images are compressed to less than 350,000 base64 characters and saved in Firestore; no Firebase Storage is needed. The Media Library remains available for reuse and replacement. The public website loads the live Firebase SDK after hydration, shares media listeners, delays offscreen CMS image retrieval and serves a smaller responsive default mobile hero. Public SSR reads settings and published content concurrently and deduplicates requests within the same render.
 
 ## Public pages
 

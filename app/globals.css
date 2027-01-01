@@ -223,3 +223,14 @@ h1,h2{font-family:Newsreader,Georgia,serif;letter-spacing:-.035em;font-weight:45
  .public-site .footer-grid{padding-top:36px;gap:25px}
 }
 @media(max-width:360px){.public-site .wrap{padding-left:15px;padding-right:15px}.public-site .hero h1{font-size:46px}.public-site .hero-copy .button,.public-site .hero-copy .outline-button{padding:10px 12px}.public-site .trip-input{gap:4px}.public-site .trip-input svg{width:14px}.public-site .category-caption h3{font-size:12px}.public-site .feature-actions{align-items:flex-start;flex-direction:column}}
+
+/* Direct CMS image uploads */
+.image-editor{display:flex;flex-direction:column;gap:9px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:6px;background:#fafbf8}
+.image-editor>label{margin:0;font-size:14px}
+.image-editor .admin-thumb{width:100%;max-height:160px;object-fit:contain;background:#fff;border-radius:4px;border:1px solid var(--line)}
+.image-file-input{position:absolute;width:1px!important;height:1px;opacity:0;padding:0!important;overflow:hidden;pointer-events:none}
+.image-editor:focus-within .image-upload-button{outline-offset:3px}
+.image-upload-button{width:100%;min-height:43px}
+.image-status{color:#286218;font-size:12px;overflow-wrap:anywhere}
+.image-status.error{color:#a32e2e}
+@media(max-width:600px){.image-editor{padding:10px}.image-editor .admin-thumb{max-height:135px}.image-upload-button{min-height:44px}}
