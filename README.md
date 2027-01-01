@@ -1,6 +1,6 @@
 # CasaYatra Tours & Travels
 
-A responsive, multi-page Next.js travel website and Firebase content management system, designed in CasaYatra green, cream and gold. The original logo and two supplied marketing references are included, with a separate illustrative mountain hero photo.
+A responsive, multi-page Next.js travel website and Firebase content management system, designed in CasaYatra green, cream and gold. The original logo and two supplied marketing references are included, with real, separately licensed travel photography, an editorial layout, and locally hosted typography.
 
 ## Run locally
 
@@ -68,7 +68,7 @@ Public pages are server-rendered and have per-page SEO metadata. The client list
 
 ## Before launch
 
-The bundled Gujarat tour has only the information provided in the brand references. Price, dates, seat inventory, duration, telephone, email, testimonials and legal policies must be supplied by the owner; no fake values or reviews are inserted. Confirm all business claims and imagery before publishing. Category thumbnails are sourced from the provided marketing banner; the mountain hero is illustrative, not an exact destination claim. Admin content preview is a simplified text preview, not a live visual drag-and-drop editor. Only administrator-created content is live; the application does not process payments or bookings. The media list is limited to 100 and enquiry list to 200 records; expand pagination as your volume grows.
+The bundled Gujarat tour has only the information provided in the brand references. Price, dates, seat inventory, duration, telephone, email, testimonials and legal policies must be supplied by the owner; no fake values or reviews are inserted. Confirm all business claims and imagery before publishing. The public site uses real Pexels travel images and a licensed photograph of Somnath Temple; the original marketing banner and tour brochure remain in the project. Photos of people are illustrative, not customer or staff photographs. See /photo-credits.html and public/photo-credits.html for source and license details. Only the original default brochure and sprite references are automatically replaced for display; custom CMS image selections remain unchanged. The homepage destination search navigates to the selected category or Tours and passes the search text to the actual listing filters. Admin content preview is a simplified text preview, not a live visual drag-and-drop editor. Only administrator-created content is live; the application does not process payments or bookings. The media list is limited to 100 and enquiry list to 200 records; expand pagination as your volume grows.
 
 ## Security/testing
 
