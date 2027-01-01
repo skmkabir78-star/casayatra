@@ -105,7 +105,10 @@ h1,h2{font-family:Newsreader,Georgia,serif;letter-spacing:-.035em;font-weight:45
 .public-site .category-links a{border:1px solid #ccd5c7;color:var(--green);border-radius:4px;min-height:42px;background:white;font-weight:700;padding:9px 14px}
 .public-site .filters{background:white;border:1px solid #dce3d7;border-radius:6px;padding:13px;gap:11px}
 .public-site .filters input,.public-site .filters select{font-size:13px;background:#fff;border-radius:3px;color:var(--ink);font-weight:600}
-.public-site .search-field{border-radius:3px}
+.public-site .search-field{border-radius:3px;flex-direction:row-reverse;align-items:center;gap:10px;min-height:46px;padding:0 13px;cursor:text}
+.public-site .search-field input{flex:1 1 0;min-width:0;width:100%;padding:11px 0!important;outline:none}
+.public-site .search-field svg{flex:0 0 auto;width:20px;height:20px;color:var(--green);pointer-events:none}
+.public-site .search-field:focus-within{outline:2px solid var(--gold);outline-offset:2px}
 .public-site .result-line{display:flex;justify-content:space-between;align-items:center}
 .public-site .results{font-size:13px;font-weight:650;margin:20px 0}
 .public-site .cards{gap:23px}
