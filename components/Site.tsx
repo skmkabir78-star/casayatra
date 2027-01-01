@@ -9,7 +9,7 @@ import {db} from '../lib/firebase';
 import {siteRoot} from '../lib/firebase-config';
 import {Settings,Entry,Block,defaultSettings,entryPath,resolve,safeLink,waLink,displayEntry,displaySettings} from '../lib/content';
 const Admin=dynamic(()=>import('./Admin'),{ssr:false});
-const adminHash='#/manage-cy-8f29c';
+const adminHash='#cms';
 const mediaCache=new Map<string,string>();
 export function useImage(value?:string){const [src,setSrc]=useState(value?.startsWith('media:')?'':value||'');useEffect(()=>{let active=true;if(!value?.startsWith('media:')){setSrc(value||'');return}const id=value.slice(6);setSrc(mediaCache.get(id)||'');if(db){const off=onSnapshot(doc(db,siteRoot,'media',id),s=>{if(active){const v=s.data()?.data||'';mediaCache.set(id,v);setSrc(v)}},()=>{if(active)setSrc('')});return()=>{active=false;off()}}},[value]);return src}
 export function Photo({image,alt='',position,className=''}:{image?:string;alt?:string;position?:string;className?:string}){const src=useImage(image);return <div className={'photo '+className} role={position&&src?'img':undefined} aria-label={position?alt:undefined} style={position&&src?{backgroundImage:'url("'+src+'")',backgroundPosition:position+' 62%',backgroundSize:'580% auto'}:undefined}>{src&&!position?<img src={src} alt={alt} loading="lazy"/>:!src?<Compass size={36} opacity={0.4}/>:null}</div>}
